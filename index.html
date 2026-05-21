@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.08);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background: #7c4dff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #996dff;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: none;
+        }
+
+        .result p {
+            margin: 8px 0;
+        }
+
+        .pass {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: #ff5252;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Grade Calculator</h1>
+
+        <input type="text" id="name" placeholder="Enter student name">
+
+        <input type="number" id="english" placeholder="English mark">
+        <input type="number" id="math" placeholder="Math mark">
+        <input type="number" id="science" placeholder="Science mark">
+
+        <button onclick="calculateGrade()">Calculate</button>
+
+        <div class="result" id="result">
+            <h2>Report Card</h2>
+
+            <p id="studentName"></p>
+            <p id="englishMark"></p>
+            <p id="mathMark"></p>
+            <p id="scienceMark"></p>
+            <p id="averageMark"></p>
+            <p id="gradeResult"></p>
+            <p id="passFail"></p>
+        </div>
+    </div>
+
+    <script>
+        function calculateGrade() {
+
+            let name = document.getElementById("name").value;
+
+            let english = parseFloat(document.getElementById("english").value);
+            let math = parseFloat(document.getElementById("math").value);
+            let science = parseFloat(document.getElementById("science").value);
+
+            let average = (english + math + science) / 3;
+
+            let grade = "";
+
+            if (average >= 90) {
+                grade = "A";
+            }
+            else if (average >= 80) {
+                grade = "B";
+            }
+            else if (average >= 70) {
+                grade = "C";
+            }
+            else if (average >= 60) {
+                grade = "D";
+            }
+            else {
+                grade = "F";
+            }
+
+            document.getElementById("studentName").innerHTML = "<strong>Name:</strong> " + name;
+            document.getElementById("englishMark").innerHTML = "<strong>English:</strong> " + english;
+            document.getElementById("mathMark").innerHTML = "<strong>Math:</strong> " + math;
+            document.getElementById("scienceMark").innerHTML = "<strong>Science:</strong> " + science;
+            document.getElementById("averageMark").innerHTML = "<strong>Average:</strong> " + average.toFixed(2);
+            document.getElementById("gradeResult").innerHTML = "<strong>Grade:</strong> " + grade;
+
+            let resultText = document.getElementById("passFail");
+
+            if (grade === "F") {
+                resultText.innerHTML = "Result: Failed";
+                resultText.className = "fail";
+            }
+            else {
+                resultText.innerHTML = "Result: Passed";
+                resultText.className = "pass";
+            }
+
+            document.getElementById("result").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
